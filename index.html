@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tidal Water Level Monitoring Dashboard</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f3f6fa;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+
+    .header {
+      width: 100%;
+      background: linear-gradient(135deg, #062b4f, #0a4b78);
+      color: white;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      z-index: 1000;
+      position: relative;
+    }
+
+    .header-left h1 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .header-left p {
+      font-size: 13px;
+      color: #d6e3f0;
+      margin-top: 4px;
+    }
+
+    .status-badge {
+      background: rgba(255,255,255,0.15);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* DASHBOARD CONTAINER */
+
+    .dashboard-container {
+      width: 100%;
+      height: calc(100vh - 82px);
+      padding: 12px;
+    }
+
+    .dashboard-frame {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 18px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      position: fixed;
+      bottom: 8px;
+      right: 18px;
+      background: rgba(255,255,255,0.9);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #4b5d6b;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* MOBILE STYLING */
+
+    @media (max-width: 768px) {
+
+      .header {
+        padding: 14px 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      .header-left h1 {
+        font-size: 18px;
+        line-height: 1.3;
+      }
+
+      .header-left p {
+        font-size: 11px;
+      }
+
+      .status-badge {
+        font-size: 11px;
+        padding: 8px 12px;
+      }
+
+      .dashboard-container {
+        padding: 8px;
+        height: calc(100vh - 120px);
+      }
+
+      .dashboard-frame {
+        border-radius: 14px;
+      }
+
+      .footer {
+        font-size: 10px;
+        right: 10px;
+        bottom: 10px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <div class="header">
+    <div class="header-left">
+      <h1>Tidal Water Level Monitoring Dashboard</h1>
+      <p>Hydrology Subdivision Chengannur • Alappuzha District</p>
+    </div>
+
+    <div class="status-badge">
+      Live Operational Monitoring
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+
+  <div class="dashboard-container">
+    <iframe
+      id="powerbi-frame"
+      class="dashboard-frame"
+      allowfullscreen="true">
+    </iframe>
+  </div>
+
+  <!-- FOOTER -->
+
+  <div class="footer">
+    Real-time Monitoring System
+  </div>
+
+  <script>
+
+    // ==========================================
+    // REPLACE THESE WITH YOUR ACTUAL LINKS
+    // ==========================================
+
+    const desktopDashboard =
+      "https://app.powerbi.com/view?r=eyJrIjoiYjE4YTNiMGYtYmFkOC00M2NjLWIzNmEtY2QwZjkzM2YyZTFiIiwidCI6IjQ3NzMxNGM0LWQwYjMtNDJiZC05ODU1LWU1ZDUyYmY2YTFhYSJ9";
+
+    const mobileDashboard =
+      "https://app.powerbi.com/view?r=eyJrIjoiNzY0NGJhYzEtNmI1YS00N2ZjLTg3ZjUtOWY0Mjg5ZmQyMTA4IiwidCI6IjQ3NzMxNGM0LWQwYjMtNDJiZC05ODU1LWU1ZDUyYmY2YTFhYSJ9";
+
+    // ==========================================
+    // DEVICE DETECTION
+    // ==========================================
+
+    const iframe = document.getElementById("powerbi-frame");
+
+    function loadDashboard() {
+
+      if (window.innerWidth <= 768) {
+
+        // MOBILE DASHBOARD
+        iframe.src = mobileDashboard;
+
+      } else {
+
+        // DESKTOP DASHBOARD
+        iframe.src = desktopDashboard;
+      }
+    }
+
+    // INITIAL LOAD
+    loadDashboard();
+
+    // RELOAD ON RESIZE
+    window.addEventListener("resize", loadDashboard);
+
+  </script>
+
+</body>
+</html>
